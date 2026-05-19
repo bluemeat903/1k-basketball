@@ -1,0 +1,58 @@
+{
+  "name": "basketball-1v1",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "electron": "electron .",
+    "electron-dev": "electron . --dev",
+    "dist": "npm run build && electron-builder --win --x64 --dir",
+    "package-win": "npm run build && electron-packager . \"篮球1v1\" --platform=win32 --arch=x64 --out=release --overwrite"
+  },
+  "dependencies": {
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "@types/node": "^20.10.0",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.4.0",
+    "jsdom": "^27.0.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "vitest": "^1.0.4"
+  },
+  "build": {
+    "appId": "com.basketball.1v1",
+    "productName": "篮球1v1",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron-main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1v1 半场篮球</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      overflow: hidden;
+    }
+    #app {
+      display: flex;
+      height: 100vh;
+    }
+    #game-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      min-width: 840px;
+      min-height: 900px;
+    }
+    #game-container canvas {
+      display: block !important;
+    }
+    #ui-panel {
+      width: 320px;
+      background: #2a2a2a;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .section {
+      background: #333;
+      padding: 12px;
+      border-radius: 6px;
+    }
+    .section-title {
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #f9a825;
+    }
+    .score-board {
+      display: flex;
+      justify-content: space-between;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .stamina-bar {
+      margin: 5px 0;
+    }
+    .stamina-label {
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    .stamina-fill {
+      height: 12px;
+      background: linear-gradient(90deg, #4caf50, #8bc34a);
+      border-radius: 3px;
+      transition: width 0.3s;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    button {
+      padding: 12px;
+      font-size: 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #1976d2;
+      color: white;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    button:hover:not(:disabled) {
+      background: #1565c0;
+      transform: translateY(-1px);
+    }
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+    button.danger {
+      background: #d32f2f;
+    }
+    button.danger:hover:not(:disabled) {
+      background: #c62828;
+    }
+    .log {
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+    }
+    .log-entry {
+      padding: 4px 0;
+      border-bottom: 1px solid #444;
+    }
+    .info {
+      font-size: 12px;
+      color: #aaa;
+    }
+    .game-over {
+      text-align: center;
+      padding: 20px;
+      background: #4caf50;
+      border-radius: 8px;
+    }
+    .game-over h2 {
+      margin-bottom: 10px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="game-container"></div>
+    <div id="ui-panel">
+      <div class="section">
+        <div class="section-title">比分</div>
+        <div class="score-board">
+          <span id="score-p1">P1: 0</span>
+          <span id="score-p2">P2: 0</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">当前回合: <span id="current-turn">P1</span></div>
+        <div class="info">持球方: <span id="ball-owner">P1</span></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">动作</div>
+        <div class="actions">
+          <button id="btn-move">移动 (Move)</button>
+          <button id="btn-steal">抢断 (Steal)</button>
+          <button id="btn-contest">干扰 (Contest)</button>
+          <button id="btn-shoot" title="">投篮 (Shoot)</button>
+          <button id="btn-postup">背身 (Post Up)</button>
+        </div>
+        <div class="info" id="action-hint" style="margin-top: 8px;"></div>
+      </div>
+
+      <div class="section">
+        <label class="checkbox-label">
+          <input type="checkbox" id="ai-toggle">
+          <span>AI控制P2</span>
+        </label>
+      </div>
+
+      <div class="section" id="game-over-section" style="display: none;">
+        <div class="game-over">
+          <h2 id="winner-text"></h2>
+          <button id="btn-restart">再来一局</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">游戏日志</div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
